@@ -1,3 +1,5 @@
+// Учебная программа по дисциплине "Система контроля версий Git".
+
 #include <iostream>
 
 using namespace std;
