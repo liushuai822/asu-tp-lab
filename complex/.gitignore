@@ -1,0 +1,5 @@
+html/
+latex/
+out/
+*.o
+*.exe
