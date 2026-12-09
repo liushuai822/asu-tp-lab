@@ -1,0 +1,28 @@
+/**
+ * @mainpage Библиотека Practical C++ Sockets
+ *
+ * @section intro Назначение
+ * Практическая библиотека C++ Sockets (автор Jeff Donahoo, Baylor University)
+ * представляет собой небольшую переносимую обёртку над сокетами Беркли и
+ * Winsock: она скрывает различия между Unix и Windows и позволяет писать
+ * сетевые программы на C++ в едином стиле.
+ *
+ * @section structure Структура библиотеки
+ * - PracticalSocket.h — объявления классов Socket, CommunicatingSocket,
+ *   TCPSocket, TCPServerSocket, UDPSocket и исключения SocketException;
+ * - PracticalSocket.cpp — реализация методов: инициализация библиотеки
+ *   сокетов, разрешение имён (fillAddr), установка и приём соединений,
+ *   передача и приём данных, обработка ошибок.
+ *
+ * @section use Порядок использования
+ * 1. Включить в проект PracticalSocket.h и PracticalSocket.cpp.
+ * 2. Создать объект нужного класса — в конструкторе выполняется
+ *    инициализация библиотеки сокетов.
+ * 3. Для сервера — принимать соединения методом TCPServerSocket::accept.
+ * 4. Обмениваться данными методами send/recv или sendTo/recvFrom.
+ * 5. Ошибки обрабатываются исключением SocketException.
+ *
+ * @section build Сборка
+ * В Unix дополнительно подключается библиотека -lnsl -lsocket (зависит от
+ * платформы), в Windows — ws2_32.lib.
+ */
