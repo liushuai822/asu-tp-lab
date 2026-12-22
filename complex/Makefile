@@ -1,25 +1,29 @@
 # Makefile
 # Лабораторная работа № 9. Автоматизация сборки утилитой make
 # Программа «Комплексное число»: complex.h, complex.cpp, testcmp.cpp
+# Исполняемый файл помещается в bin/, объектные файлы — в bin/obj/
 
 CXX = g++
 CXXFLAGS = -g -Wall -pedantic -std=c++11
 LDFLAGS =
-PROG = testcmp.exe
-OBJ = testcmp.o complex.o
+PROG = bin/testcmp.exe
+OBJ = bin/obj/testcmp.o bin/obj/complex.o
 
 .PHONY: all clean
 
 all: $(PROG)
 
-$(PROG): $(OBJ)
+$(PROG): $(OBJ) | bin
 	$(CXX) $(LDFLAGS) -o $@ $(OBJ)
 
-testcmp.o: testcmp.cpp complex.h
+bin/obj/%.o: %.cpp complex.h | bin/obj
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-complex.o: complex.cpp complex.h
-	$(CXX) $(CXXFLAGS) -c $< -o $@
+bin:
+	mkdir bin
+
+bin/obj: | bin
+	mkdir bin/obj
 
 clean:
-	rm -f *.o $(PROG)
+	rm -f bin/obj/*.o bin/*.exe
